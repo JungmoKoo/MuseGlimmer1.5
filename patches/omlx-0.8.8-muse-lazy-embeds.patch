@@ -1,0 +1,118 @@
+--- a/muse_glimmer.py
++++ b/muse_glimmer.py
+@@ -2,6 +2,7 @@
+ 
+ import mlx.core as mx
+ import mlx.nn as nn
++import numpy as np
+ 
+ from ..base import InputEmbeddingsFeatures
+ from .config import ModelConfig
+@@ -17,6 +18,39 @@
+     return flat_input.reshape(shape)
+ 
+ 
++class LazyPromptEmbeds:
++    """Local patch (muse-glimmer project): embeddings of a prompt with images, built one prefill chunk at a time.
++
++    The original merged the image features into the embeddings of the whole prompt, which takes several copies of
++    tokens x 6656 at once (about 5 GB at 112K tokens). The scheduler only reads `[:, start:]` (what is left, kept
++    lazy here) and `[:, :n]` (the next chunk, computed here), so the whole array is never needed.
++    """
++
++    def __init__(self, embed, input_ids, positions, features, dim, start=0):
++        self._args = (embed, input_ids, positions, features, dim)
++        self._start = start
++        self.dtype = features.dtype
++
++    @property
++    def shape(self):
++        ids, dim = self._args[1], self._args[4]
++        return (ids.shape[0], max(ids.shape[1] - self._start, 0), dim)
++
++    def __getitem__(self, key):
++        embed, ids, positions, features, _ = self._args
++        rows, cols = key
++        assert rows == slice(None) and cols.step is None
++        begin = self._start + (cols.start or 0)
++        if cols.stop is None:
++            return LazyPromptEmbeds(*self._args, start=begin)
++        end = min(self._start + cols.stop, ids.shape[1])
++        out = embed(ids[:, begin:end])
++        lo, hi = np.searchsorted(positions, [begin, end]).tolist()
++        if hi > lo:
++            out[0, mx.array(positions[lo:hi] - begin)] = features[lo:hi]
++        return out
++
++
+ class VisionAdapter(nn.Module):
+     def __init__(self, config: ModelConfig):
+         super().__init__()
+@@ -71,13 +105,14 @@
+         **kwargs,
+     ):
+         language_model = self.language_model.model
+-        inputs_embeds = language_model.embed_norm(
+-            language_model.embed_tokens(input_ids)
+-        )
++
++        def embed(ids):
++            return language_model.embed_norm(language_model.embed_tokens(ids))
++
+         if pixel_values is None:
+             pixel_values = kwargs.get("pixel_values_videos")
+         if pixel_values is None:
+-            return InputEmbeddingsFeatures(inputs_embeds=inputs_embeds)
++            return InputEmbeddingsFeatures(inputs_embeds=embed(input_ids))
+ 
+         grid_thw = kwargs.get("image_grid_thw")
+         if grid_thw is None:
+@@ -87,20 +122,29 @@
+             cached
+             if cached is not None
+             else self._encode_image(pixel_values, image_grid_thw=grid_thw)
+-        ).astype(inputs_embeds.dtype)
++        ).astype(embed(input_ids[:, :1]).dtype)
+ 
+         token_mask = (input_ids == self.config.image_token_id) | (
+             input_ids == self.config.video_token_id
+         )
+-        expanded_mask = mx.broadcast_to(token_mask[..., None], inputs_embeds.shape)
+         if int(token_mask.sum().item()) != image_features.shape[0]:
+             raise ValueError(
+                 "Image features and image tokens do not match: "
+                 f"tokens={int(token_mask.sum().item())}, "
+                 f"features={image_features.shape[0]}"
+             )
+-        inputs_embeds = masked_scatter(inputs_embeds, expanded_mask, image_features)
+-        return InputEmbeddingsFeatures(inputs_embeds=inputs_embeds)
++        if input_ids.shape[0] != 1:
++            inputs_embeds = embed(input_ids)
++            expanded_mask = mx.broadcast_to(token_mask[..., None], inputs_embeds.shape)
++            inputs_embeds = masked_scatter(inputs_embeds, expanded_mask, image_features)
++            return InputEmbeddingsFeatures(inputs_embeds=inputs_embeds)
++        mx.eval(image_features)
++        positions = np.flatnonzero(np.array(token_mask[0]))
++        return InputEmbeddingsFeatures(
++            inputs_embeds=LazyPromptEmbeds(
++                embed, input_ids, positions, image_features, self.config.text_config.hidden_size
++            )
++        )
+ 
+     def __call__(
+         self,
+@@ -113,10 +157,13 @@
+         embeddings = self.get_input_embeddings(
+             input_ids=input_ids, pixel_values=pixel_values, **kwargs
+         )
++        inputs_embeds = embeddings.inputs_embeds
++        if isinstance(inputs_embeds, LazyPromptEmbeds):
++            inputs_embeds = inputs_embeds[:, : input_ids.shape[1]]
+         return self.language_model(
+             input_ids,
+             cache=cache,
+-            inputs_embeds=embeddings.inputs_embeds,
++            inputs_embeds=inputs_embeds,
+         )
+ 
+     @property

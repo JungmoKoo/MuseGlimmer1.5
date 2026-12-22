@@ -1,0 +1,9 @@
+# downloaded or generated on each Mac; some of it names the machine, so never commit it
+/models/
+/state/
+/.venv-omlx/
+/evals/results/
+/evals/work/
+__pycache__/
+*.pyc
+.DS_Store

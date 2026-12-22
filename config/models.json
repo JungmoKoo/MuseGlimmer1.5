@@ -1,0 +1,146 @@
+[
+ {
+  "repo": "Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX",
+  "revision": "d26e0e89d03bd01292d73b24dc233443d8684b9b",
+  "dir": "mlx/Muse-Glimmer-1.5-30B-INT4-g128",
+  "what": "weights and vision tower (Meta INT4 QAT, MLX layout)",
+  "files": [
+   {
+    "path": "LICENSE",
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "path": "USAGE_POLICY.md",
+    "size": 5238,
+    "sha256": "d04f6dc1bba1bdef906c089b0e1b773dbdcc2189165f8ee776ba8f54081056af"
+   },
+   {
+    "path": "chat_template.jinja",
+    "size": 17034,
+    "sha256": "ea996e9c9830d740c1527fbd51a3dd88ef2633bbfce9a6e969b2d617af5f5be3"
+   },
+   {
+    "path": "config.json",
+    "size": 130579,
+    "sha256": "7ac6b1fe45ff1eeecad50a67f235636ebebb2911330428e3c75ecbf5f3ae418c"
+   },
+   {
+    "path": "generation_config.json",
+    "size": 178,
+    "sha256": "2d4f50d0d337945659503d0f6398e624cb38b7d43f9efb61272dac9851c6cff9"
+   },
+   {
+    "path": "model-00001.safetensors",
+    "size": 4513637337,
+    "sha256": "5954f270a0e9c203a6e1daab8c22659bdca0a7ea9af866b6fd27d83f316cf931"
+   },
+   {
+    "path": "model-00002.safetensors",
+    "size": 4513483538,
+    "sha256": "d2e872ddb856e9582bc926d3510dc839a34e912af909927df5cf39563cf7dc7e"
+   },
+   {
+    "path": "model-00003.safetensors",
+    "size": 4557881003,
+    "sha256": "29539fb741a2df5577f187ae03f5b62a37a1792eeae948998dc39e96b5187981"
+   },
+   {
+    "path": "model-00004.safetensors",
+    "size": 2920821609,
+    "sha256": "7df7037ee26fc9dd2d3e2f7555520104c875cb61e0ce3cb2be0350ac884f99e2"
+   },
+   {
+    "path": "model.safetensors.index.json",
+    "size": 226907,
+    "sha256": "ad3803077be37a29b9dfca98cc34e5c8954a41e30ff41854e3e7faab41739ee9"
+   },
+   {
+    "path": "processor_config.json",
+    "size": 1119,
+    "sha256": "784f0c92dc2a04ba1656d5b7f76be180d3d53a28eb20be83d1b11f8bee6849f8"
+   },
+   {
+    "path": "tokenizer.json",
+    "size": 28129897,
+    "sha256": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d"
+   },
+   {
+    "path": "tokenizer_config.json",
+    "size": 79967,
+    "sha256": "69a5398d64dd4b539c8dda2cd66a36397950241d6846acd3e24c75ef3586137f"
+   }
+  ]
+ },
+ {
+  "repo": "Avifenesh/Muse-Glimmer-1.5-30B-INT4-assistant-MLX-g128",
+  "revision": "dd29071163f1d1a01edbdd477341e4d6845cb3dc",
+  "dir": "mlx/Muse-Glimmer-1.5-30B-DFlash2-g128",
+  "what": "DFlash2 drafter for oMLX",
+  "files": [
+   {
+    "path": "LICENSE",
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "path": "USAGE_POLICY.md",
+    "size": 5238,
+    "sha256": "d04f6dc1bba1bdef906c089b0e1b773dbdcc2189165f8ee776ba8f54081056af"
+   },
+   {
+    "path": "config.json",
+    "size": 1348,
+    "sha256": "9c8682c46468ded482cfb9a2a5b54cd5eb4d11785173a6d444a8d33e7355942b"
+   },
+   {
+    "path": "model-00001-of-00001.safetensors",
+    "size": 1790351944,
+    "sha256": "2c14a38cf89a7c4598fd1a26cb16bcc4c14b2cd6342b4222c102eae68d793521"
+   },
+   {
+    "path": "model.safetensors.index.json",
+    "size": 11651,
+    "sha256": "0ff7b0397bcebdf35d706f1557be42396ef09f400ae8d45d361d425b7093911f"
+   }
+  ]
+ },
+ {
+  "repo": "meta-models/Muse-Glimmer-1.5-30B-INT4-assistant",
+  "revision": "1966a87abdb368b106ae19d1382667ecf6d0b928",
+  "dir": "drafters/Muse-Glimmer-1.5-30B-INT4-assistant",
+  "what": "DFlash2 drafter for Splash",
+  "files": [
+   {
+    "path": "LICENSE",
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "path": "USAGE_POLICY.md",
+    "size": 5238,
+    "sha256": "d04f6dc1bba1bdef906c089b0e1b773dbdcc2189165f8ee776ba8f54081056af"
+   },
+   {
+    "path": "config.json",
+    "size": 1356,
+    "sha256": "f513e471699003d152b5bebebe8c79eae13847deb014818500339fa0d6b6cf34"
+   },
+   {
+    "path": "model.safetensors",
+    "size": 1750416504,
+    "sha256": "65247c973f2469b9766c89d3792a57f58977aef0231b0509dab86810ba5d962e"
+   },
+   {
+    "path": "model.safetensors.index.json",
+    "size": 10047,
+    "sha256": "7878963f57d684a9d35d4f8685e4af302aa9bdbf9f814bc0b403348ee5af37a4"
+   },
+   {
+    "path": "packed_quant_config.json",
+    "size": 1503,
+    "sha256": "825d068c2cc2506fb5ad0335a963bf6013ee655392c0dea5016e8aa65359714d"
+   }
+  ]
+ }
+]
