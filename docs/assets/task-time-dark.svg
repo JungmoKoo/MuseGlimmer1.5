@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" width="880" height="240" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Time to answer the same 34 questions</title>
+<desc>Baseline (llama.cpp, effort high): 35.8; Splash (effort high): 9.4; Splash (effort medium): 5.1; Splash (effort low): 2.1</desc>
+<rect width="880" height="240" fill="#0d1117"/>
+<text x="24" y="36" font-size="18" font-weight="600" fill="#efefef">Time to answer the same 34 questions</text>
+<text x="24" y="58" font-size="13" font-weight="400" fill="#9c9c9c">minutes, lower is better · M5 Pro 24 GB</text>
+<text x="24" y="106" font-size="14" font-weight="400" fill="#efefef">Baseline</text>
+<text x="100" y="106" font-size="14" font-weight="400" fill="#9c9c9c">llama.cpp, effort high</text>
+<path d="M372 91h416.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-416.0z" fill="#6a6a6a"/>
+<text x="800" y="106" font-size="14" font-weight="400" fill="#efefef">35.8</text>
+<text x="24" y="140" font-size="14" font-weight="600" fill="#efefef">Splash</text>
+<text x="100" y="140" font-size="14" font-weight="400" fill="#9c9c9c">effort high</text>
+<path d="M372 125h106.3a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-106.3z" fill="#338ced"/>
+<text x="490.279" y="140" font-size="14" font-weight="600" fill="#efefef">9.4</text>
+<text x="24" y="174" font-size="14" font-weight="600" fill="#efefef">Splash</text>
+<text x="100" y="174" font-size="14" font-weight="400" fill="#9c9c9c">effort medium</text>
+<path d="M372 159h55.8a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-55.8z" fill="#338ced"/>
+<text x="439.832" y="174" font-size="14" font-weight="600" fill="#efefef">5.1</text>
+<text x="24" y="208" font-size="14" font-weight="600" fill="#efefef">Splash</text>
+<text x="100" y="208" font-size="14" font-weight="400" fill="#9c9c9c">effort low</text>
+<path d="M372 193h20.6a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-20.6z" fill="#338ced"/>
+<text x="404.637" y="208" font-size="14" font-weight="600" fill="#efefef">2.1</text>
+<path d="M372 84V220" stroke="#474747" stroke-width="1"/>
+</svg>

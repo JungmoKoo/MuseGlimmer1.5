@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Generation speed</title>
+<desc>Text Baseline (llama.cpp, no drafter): 17.4; Text Step 1 (+ DFlash2 drafter, 7 tokens): 20.3; Text Step 2 (engine changed to Splash): 47.7; Text Final (+ MLX weights, 128K context): 47.2; Image input enabled Baseline (llama.cpp, no drafter): 15.8; Image input enabled Step 1 (+ DFlash2 (memory swap, dropped)): 13.3; Image input enabled Step 2 (patched llama.cpp (dropped)): 21.0; Image input enabled Final (oMLX + DFlash2 drafter): 35.8</desc>
+<rect width="880" height="456" fill="#0d1117"/>
+<text x="24" y="36" font-size="18" font-weight="600" fill="#efefef">Generation speed</text>
+<text x="24" y="58" font-size="13" font-weight="400" fill="#9c9c9c">tokens per second, higher is better · M5 Pro 24 GB · 4-bit weights</text>
+<text x="24" y="100" font-size="14" font-weight="600" fill="#efefef">Text</text>
+<text x="24" y="136" font-size="14" font-weight="400" fill="#efefef">Baseline</text>
+<text x="100" y="136" font-size="14" font-weight="400" fill="#9c9c9c">llama.cpp, no drafter</text>
+<path d="M372 121h149.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-149.2z" fill="#6a6a6a"/>
+<text x="533.208" y="136" font-size="14" font-weight="400" fill="#efefef">17.4</text>
+<text x="24" y="170" font-size="14" font-weight="400" fill="#efefef">Step 1</text>
+<text x="100" y="170" font-size="14" font-weight="400" fill="#9c9c9c">+ DFlash2 drafter, 7 tokens</text>
+<path d="M372 155h174.7a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-174.7z" fill="#6a6a6a"/>
+<text x="558.742" y="170" font-size="14" font-weight="400" fill="#efefef">20.3</text>
+<text x="24" y="204" font-size="14" font-weight="400" fill="#efefef">Step 2</text>
+<text x="100" y="204" font-size="14" font-weight="400" fill="#9c9c9c">engine changed to Splash</text>
+<path d="M372 189h416.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-416.0z" fill="#6a6a6a"/>
+<text x="800" y="204" font-size="14" font-weight="400" fill="#efefef">47.7</text>
+<text x="24" y="238" font-size="14" font-weight="600" fill="#efefef">Final</text>
+<text x="100" y="238" font-size="14" font-weight="400" fill="#9c9c9c">+ MLX weights, 128K context</text>
+<path d="M372 223h411.6a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-411.6z" fill="#338ced"/>
+<text x="795.597" y="238" font-size="14" font-weight="600" fill="#efefef">47.2</text>
+<path d="M372 114V250" stroke="#474747" stroke-width="1"/>
+<text x="24" y="286" font-size="14" font-weight="600" fill="#efefef">Image input enabled</text>
+<text x="24" y="322" font-size="14" font-weight="400" fill="#efefef">Baseline</text>
+<text x="100" y="322" font-size="14" font-weight="400" fill="#9c9c9c">llama.cpp, no drafter</text>
+<path d="M372 307h135.1a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-135.1z" fill="#6a6a6a"/>
+<text x="519.119" y="322" font-size="14" font-weight="400" fill="#efefef">15.8</text>
+<text x="24" y="356" font-size="14" font-weight="400" fill="#efefef">Step 1</text>
+<text x="100" y="356" font-size="14" font-weight="400" fill="#9c9c9c">+ DFlash2 (memory swap, dropped)</text>
+<path d="M372 341h113.1a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-113.1z" fill="#6a6a6a"/>
+<text x="497.107" y="356" font-size="14" font-weight="400" fill="#efefef">13.3</text>
+<text x="24" y="390" font-size="14" font-weight="400" fill="#efefef">Step 2</text>
+<text x="100" y="390" font-size="14" font-weight="400" fill="#9c9c9c">patched llama.cpp (dropped)</text>
+<path d="M372 375h180.9a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-180.9z" fill="#6a6a6a"/>
+<text x="564.906" y="390" font-size="14" font-weight="400" fill="#efefef">21.0</text>
+<text x="24" y="424" font-size="14" font-weight="600" fill="#efefef">Final</text>
+<text x="100" y="424" font-size="14" font-weight="400" fill="#9c9c9c">oMLX + DFlash2 drafter</text>
+<path d="M372 409h311.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-311.2z" fill="#338ced"/>
+<text x="695.22" y="424" font-size="14" font-weight="600" fill="#efefef">35.8</text>
+<path d="M372 300V436" stroke="#474747" stroke-width="1"/>
+</svg>
