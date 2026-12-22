@@ -99,16 +99,16 @@ pi
 
 ## How It Works
 
-```
-Web chat / Pi / API --> Router :8080 --+-- text ----------------> Splash (with drafter, fastest)
-                                       +-- image ---------------> oMLX   (vision + drafter)
-                                       +-- image + long chat ---> oMLX   (no drafter, up to 128K)
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.svg">
+  <img alt="웹 채팅, Pi, API의 요청을 라우터(127.0.0.1:8080)가 받아 텍스트는 Splash(47 tok/s), 이미지는 oMLX와 드래프터(36 tok/s), 이미지가 있는 긴 대화는 드래프터 없는 oMLX(15 tok/s)로 전달. 첫 이미지에서 약 10초간 엔진을 전환하고, 마지막 이미지 3분 뒤 유휴 상태이면 Splash로 복귀" src="docs/assets/how-it-works-light.svg">
+</picture>
 
-- 24GB에는 엔진 하나만 적재 가능, 라우터가 요청에 따라 자동 전환
-- 첫 이미지: 엔진 전환에 약 10초 (설치 직후 첫 회는 약 30초)
-- 이미지를 쓰지 않으면 몇 분 뒤 텍스트 엔진으로 자동 복귀
-- 긴 입력: 1만 토큰에 약 30초, 이어지는 질문은 추가된 부분만 처리
+- **엔진 자동 전환:** 24GB에는 엔진 하나만 적재 가능, 라우터가 요청을 보고 선택
+- **긴 이미지 대화 기준:** 약 16,000토큰 이상
+- **설치 직후 첫 이미지:** 약 30초 대기, 이후에는 약 10초
+- **텍스트 엔진 복귀 조건:** 마지막 이미지 후 3분, 마지막 요청 후 1분 30초가 모두 지났을 때
+- **긴 입력:** 1만 토큰에 약 30초, 이어지는 질문은 추가된 부분만 처리
 
 ## Troubleshooting
 
