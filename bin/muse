@@ -49,10 +49,11 @@ status() {
 }
 
 uninstall() {
-  echo "다음을 지웁니다: $ROOT 안의 모델(약 20GB), 대화 캐시, 실행 환경, muse 명령, Pi의 muse-local 설정"
+  echo "다음을 지웁니다: $ROOT 안의 모델(약 20GB), 대화 캐시, 실행 환경, muse 명령, Pi와 opencode의 muse-local 설정"
   read -r -p "계속할까요? [y/N] " a; [ "$a" = y ] || [ "$a" = Y ] || { echo "취소했습니다."; return; }
   stop
   [ -x "$PY" ] && "$PY" "$ROOT/tools/configure_pi.py" --remove
+  [ -x "$PY" ] && command -v opencode >/dev/null && { "$PY" "$ROOT/tools/configure_opencode.py" --remove || true; }
   local link; link="$(command -v muse || true)"
   [ -L "$link" ] && [ "$(readlink "$link")" = "$ROOT/bin/muse" ] && rm "$link"
   rm -rf "$ROOT/state" "$ROOT/.venv-omlx" "$ROOT/models"
@@ -84,7 +85,7 @@ case "${1:-help}" in
   logs       기록 보기 (Ctrl+C로 종료)
   doctor     사양과 설정 점검
   uninstall  모델과 설정 지우기
-코딩 에이전트는 작업 폴더에서 'pi' 를 실행하세요.
+코딩 에이전트는 작업 폴더에서 'pi' 또는 'opencode' 를 실행하세요.
 HELP
   ;;
 esac

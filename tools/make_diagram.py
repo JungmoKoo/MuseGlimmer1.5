@@ -26,7 +26,7 @@ ICONS = {
 }
 WIDTH, HEIGHT = 880, 548
 ROWS = (165, 249, 333)
-CLIENTS = [("chat", "Web chat", "muse chat"), ("terminal", "Pi", "coding agent"), ("code", "API", "OpenAI compatible")]
+CLIENTS = [("chat", "Web chat", "muse chat"), ("terminal", "Pi, opencode", "coding agents"), ("code", "API", "OpenAI compatible")]
 ENGINES = [("text", "lines", "Text", "Splash", "with drafter, up to 128K", "47"),
            ("image", "picture", "Image", "oMLX", "vision + drafter", "36"),
            ("long", "layers", "Image + long chat", "oMLX", "no drafter, up to 128K", "15")]
@@ -105,7 +105,7 @@ def draw(theme):
         path(f"M{x} {bar - 12}V{bar - 3}", "muted", 1.5)
         text(x, bar - 18, label, 12, "ink", anchor=anchor)
 
-    desc = ("Web chat, Pi and API clients call one router at 127.0.0.1:8080. Text goes to Splash (47 tok/s), images to oMLX with "
+    desc = ("Web chat, Pi, opencode and API clients call one router at 127.0.0.1:8080. Text goes to Splash (47 tok/s), images to oMLX with "
             "a drafter (36 tok/s), long chats with images to oMLX without a drafter (15 tok/s). Only one engine is in memory. The "
             "first image triggers a switch of about 10 seconds; 3 minutes after the last image, when idle, Splash returns.")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" '
