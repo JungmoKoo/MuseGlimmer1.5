@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 548" width="880" height="548" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>How it works</title>
-<desc>Web chat, Pi and API clients call one router at 127.0.0.1:8080. Text goes to Splash (47 tok/s), images to oMLX with a drafter (36 tok/s), long chats with images to oMLX without a drafter (15 tok/s). Only one engine is in memory. The first image triggers a switch of about 10 seconds; 3 minutes after the last image, when idle, Splash returns.</desc>
+<desc>Web chat, Pi, opencode and API clients call one router at 127.0.0.1:8080. Text goes to Splash (47 tok/s), images to oMLX with a drafter (36 tok/s), long chats with images to oMLX without a drafter (15 tok/s). Only one engine is in memory. The first image triggers a switch of about 10 seconds; 3 minutes after the last image, when idle, Splash returns.</desc>
 <rect width="880" height="548" fill="#0d1117"/>
 <text x="24" y="36" font-size="18" font-weight="600" fill="#efefef" text-anchor="start">Request routing</text>
 <text x="24" y="58" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">One address for every client; the router picks the engine. Speeds measured on an M5 Pro 24 GB.</text>
@@ -12,8 +12,8 @@
 <path d="M242 229l-8 -4.5v9z" fill="#474747"/>
 <rect x="24" y="220" width="176" height="58" rx="10" fill="#0d1117" stroke="#30363d"/>
 <path d="M4 5.5l4.5 4.5L4 14.5M10.5 14.5H16" fill="none" stroke="#efefef" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" transform="translate(38 239) scale(1.0)"/>
-<text x="70" y="246" font-size="14" font-weight="600" fill="#efefef" text-anchor="start">Pi</text>
-<text x="70" y="264" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">coding agent</text>
+<text x="70" y="246" font-size="14" font-weight="600" fill="#efefef" text-anchor="start">Pi, opencode</text>
+<text x="70" y="264" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">coding agents</text>
 <path d="M200 249C222 249 214 249 234 249" fill="none" stroke="#474747" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M242 249l-8 -4.5v9z" fill="#474747"/>
 <rect x="24" y="304" width="176" height="58" rx="10" fill="#0d1117" stroke="#30363d"/>

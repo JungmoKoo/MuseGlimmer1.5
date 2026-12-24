@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # One-command setup of Muse Glimmer 1.5 30B on an Apple Silicon Mac (24 GB or more).
-#   ./install.sh [--no-pi] [--no-start]      Safe to run again: finished steps are skipped, downloads resume.
+#   ./install.sh [--no-pi] [--opencode] [--no-start]      Safe to run again: finished steps are skipped, downloads resume.
 #   MUSE_MODELS=/path   keep the model files elsewhere        MUSE_PORT=8080   server port
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 source "$ROOT/server/common.sh"
-WITH_PI=1; START=1
-for a in "$@"; do case "$a" in --no-pi) WITH_PI=0;; --no-start) START=0;; *) die "알 수 없는 옵션: $a";; esac; done
+WITH_PI=1; WITH_OC=0; START=1
+for a in "$@"; do case "$a" in --no-pi) WITH_PI=0;; --opencode) WITH_OC=1;; --no-start) START=0;; *) die "알 수 없는 옵션: $a";; esac; done
 
 say "1/7 사양 확인"
 check_system
@@ -38,14 +38,19 @@ fi
 say "4/7 모델 다운로드 (약 20GB, 끊기면 다시 실행해 이어받기)"
 "$PY" "$ROOT/tools/download_models.py"
 
-say "5/7 코딩 에이전트 Pi"
+say "5/7 코딩 에이전트 (Pi, opencode)"
 if [ "$WITH_PI" = 1 ]; then
   if ! command -v pi >/dev/null; then
     command -v npm >/dev/null || brew install node
     npm install -g --silent "@earendil-works/pi-coding-agent@$PI_VERSION"
   fi
   "$PY" "$ROOT/tools/configure_pi.py"; ok "Pi $(pi --version 2>/dev/null)"
-else ok "건너뜀 (--no-pi)"; fi
+else ok "Pi 건너뜀 (--no-pi)"; fi
+if [ "$WITH_OC" = 1 ] && ! command -v opencode >/dev/null; then brew install opencode; fi
+if command -v opencode >/dev/null; then
+  if "$PY" "$ROOT/tools/configure_opencode.py"; then ok "opencode $(opencode --version 2>/dev/null | grep -o '[0-9][0-9.]*' | head -1)"
+  else warn "opencode 설정은 건너뛰었습니다."; fi
+else ok "opencode 없음 (함께 설치하려면 ./install.sh --opencode)"; fi
 
 say "6/7 muse 명령"
 dir="${MUSE_BIN_DIR:-$(brew --prefix)/bin}"; link="$dir/muse"

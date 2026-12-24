@@ -20,6 +20,9 @@ muse chat
 pi
 ```
 
+- [opencode](https://opencode.ai)를 쓰면 `pi` 대신 `opencode` 실행, 이미 설치돼 있으면 설치 과정에서 Muse가 자동 등록됨
+- opencode까지 새로 설치: `./install.sh --opencode`
+
 - 모델 20GB 자동 다운로드, 끊기면 `./install.sh` 재실행으로 이어받기
 - 설치 중 Mac 암호 입력 필요할 수 있음 (GPU 메모리 한도 설정, Homebrew 설치)
 - 설치 마지막에 텍스트·이미지 질문으로 동작 자동 확인
@@ -27,7 +30,7 @@ pi
 ## Overview
 
 - Meta의 30B 모델 [Muse Glimmer 1.5](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)를 24GB 맥북에서 빠르게 구동하는 설치 패키지
-- 엔진, 모델, 웹 채팅, 코딩 에이전트([Pi](https://pi.dev))를 한 번에 설치
+- 엔진, 모델, 웹 채팅, 코딩 에이전트([Pi](https://pi.dev))를 한 번에 설치, [opencode](https://opencode.ai)도 지원
 - 4비트 가중치 (Meta 공식 INT4 QAT), 이미지 입력, 128K 컨텍스트 지원
 - 설치 후 인터넷 연결 없이 동작, 내 맥에서만 접속 가능
 
@@ -124,9 +127,9 @@ pi
 | 작업 | 명령 |
 |---|---|
 | 브라우저 대화 | `muse chat` |
-| 코딩 에이전트 | `pi` |
+| 코딩 에이전트 | `pi` 또는 `opencode` |
 | 이미지 질문 | 웹 채팅에 첨부 또는 `pi @사진.png "설명해줘"` |
-| 더 빠른 답 | `pi --thinking low` |
+| 더 빠른 답 | `pi --thinking low`, opencode v2는 `opencode run --model muse-local/muse-glimmer-1.5-30b#low "질문"` |
 | 켜기 / 끄기 | `muse start` / `muse stop` |
 | 상태 확인 | `muse status` |
 | 속도 측정 | `muse bench` |
@@ -145,7 +148,7 @@ pi
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.svg">
-  <img alt="웹 채팅, Pi, API의 요청을 라우터(127.0.0.1:8080)가 받아 텍스트는 Splash(47 tok/s), 이미지는 oMLX와 드래프터(36 tok/s), 이미지가 있는 긴 대화는 드래프터 없는 oMLX(15 tok/s)로 전달. 첫 이미지에서 약 10초간 엔진을 전환하고, 마지막 이미지 3분 뒤 유휴 상태이면 Splash로 복귀" src="docs/assets/how-it-works-light.svg">
+  <img alt="웹 채팅, Pi와 opencode, API의 요청을 라우터(127.0.0.1:8080)가 받아 텍스트는 Splash(47 tok/s), 이미지는 oMLX와 드래프터(36 tok/s), 이미지가 있는 긴 대화는 드래프터 없는 oMLX(15 tok/s)로 전달. 첫 이미지에서 약 10초간 엔진을 전환하고, 마지막 이미지 3분 뒤 유휴 상태이면 Splash로 복귀" src="docs/assets/how-it-works-light.svg">
 </picture>
 
 - **엔진 자동 전환:** 24GB에는 엔진 하나만 적재 가능, 라우터가 요청을 보고 선택
@@ -161,6 +164,7 @@ pi
 |---|---|
 | 시작 실패, `not enough free memory` | Chrome 등 메모리를 많이 쓰는 앱 종료 후 `muse start` |
 | 갑자기 느려짐 | `muse status`로 엔진 확인, 텍스트만 쓸 때는 새 대화 시작 (이미지가 든 긴 대화는 약 15 tok/s가 정상) |
+| `does not fit under the metal_cap`, `Metal memory budget` 오류 | 재부팅으로 GPU 메모리 한도가 초기화된 상태, `muse stop` 후 `muse start` |
 | 포트 8080 사용 중 | `MUSE_PORT=8090 ./install.sh --no-start` 후 `MUSE_PORT=8090 muse start` |
 | 다운로드 중단 | `./install.sh` 재실행 |
 | 기타 오류 | `muse logs`로 기록 확인 |
@@ -169,7 +173,7 @@ pi
 
 - **대화 캐시:** 대화 내용이 `state/splash-cache`, `state/omlx-cache`에 저장됨 (각각 최대 16GB)
 - **캐시 삭제:** `muse stop` 후 두 폴더 삭제
-- **전체 삭제:** `muse uninstall` (모델, 캐시, 실행 환경, Pi 설정 제거)
+- **전체 삭제:** `muse uninstall` (모델, 캐시, 실행 환경, Pi와 opencode 설정 제거)
 
 ## Project Structure
 
@@ -185,7 +189,7 @@ pi
 ## Credits & License
 
 - **엔진:** [Splash](https://github.com/incoai/splash) (Apache-2.0), [oMLX](https://github.com/jundot/omlx) (Apache-2.0)
-- **에이전트:** [Pi](https://pi.dev)
+- **에이전트:** [Pi](https://pi.dev), [opencode](https://opencode.ai)
 - **모델:** [Meta](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B), [Shiftedx](https://huggingface.co/Shiftedx/Muse-Glimmer-1.5-30B-QAD-INT4-Vision-MLX), [Avifenesh](https://huggingface.co/Avifenesh/Muse-Glimmer-1.5-30B-INT4-assistant-MLX-g128)
 - 모델과 엔진은 저장소에 포함하지 않음, 설치 시 원본 배포처에서 다운로드
 - 모델 사용 시 함께 받는 `LICENSE`, `USAGE_POLICY.md` 준수 필요
