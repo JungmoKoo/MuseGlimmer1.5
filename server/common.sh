@@ -34,6 +34,10 @@ ensure_wired_limit() {
   [ "$(ram_gb)" -lt 32 ] || return 0
   local now; now=$(sysctl -n iogpu.wired_limit_mb)
   [ "$now" -ge "$WIRED_LIMIT_MB" ] && return 0
+  if [ ! -t 0 ]; then  # started at login: the boot job of "muse autostart on" sets it, nobody can type a password here
+    for _ in $(seq 1 60); do [ "$(sysctl -n iogpu.wired_limit_mb)" -ge "$WIRED_LIMIT_MB" ] && return 0; sleep 2; done
+    die "GPU 메모리 한도가 낮습니다. 터미널에서 muse start 를 실행하세요."
+  fi
   say "GPU 메모리 한도를 ${WIRED_LIMIT_MB}MB로 올립니다 (재부팅하면 원래대로 돌아갑니다). Mac 암호가 필요합니다."
   sudo sysctl "iogpu.wired_limit_mb=$WIRED_LIMIT_MB" >/dev/null || die "한도를 올리지 못했습니다. 직접 실행: sudo sysctl iogpu.wired_limit_mb=$WIRED_LIMIT_MB"
   ok "GPU 메모리 한도 ${WIRED_LIMIT_MB}MB"
