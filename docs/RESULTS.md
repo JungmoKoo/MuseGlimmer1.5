@@ -159,6 +159,7 @@ llama.cpp는 드래프터가 제안한 토큰 묶음을 검증하는 비용이 �
 | Pi 과제 2개 | 2/2 통과 |
 | Pi 이미지 입력 (첨부, `read` 도구) | 둘 다 정상 |
 | opencode 2.5.1 버그 수정 과제 (low) | 통과, 숨은 테스트도 통과. llama.cpp 엔진에서 확인 |
+| opencode 2.5.1 파일 읽기, 영수증 이미지 (Splash, oMLX) | 둘 다 정답 |
 | opencode 1.19.6 파일 읽기 | 정상. llama.cpp 엔진에서 확인 |
 | 한국어 답변의 외국 문자 섞임 (Splash) | low 0/8, medium 0/8 (이전 Muse도 0/8) |
 
