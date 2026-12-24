@@ -69,4 +69,5 @@ ${G}${B}설치가 끝났습니다.${N}
   pi            작업 폴더에서 코딩 에이전트
   muse stop     끄기 (메모리 약 18GB 반환)
   muse start    다시 켜기 (재부팅 후에도 이 명령)
+  muse autostart on   재부팅해도 자동으로 켜지게 하기
 DONE

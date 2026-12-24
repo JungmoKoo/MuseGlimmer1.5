@@ -31,6 +31,22 @@ class Routing(unittest.TestCase):
         self.assertEqual(self.target("image", False, True, True), "image_long")
         self.assertEqual(self.target("image_long", False, False, True), "image_long")
 
+    def test_awake_only_around_requests(self):
+        pool = router.Pool(180)
+        pool._keep_awake()
+        self.assertIsNone(pool.awake)
+        pool.active = 1
+        pool._keep_awake()
+        proc = pool.awake
+        self.assertIsNone(proc.poll())
+        pool.active, pool.last_request = 0, time.time()
+        pool._keep_awake()
+        self.assertIs(pool.awake, proc)
+        pool.last_request -= router.AWAKE_S + 1
+        pool._keep_awake()
+        self.assertIsNone(pool.awake)
+        self.assertIsNotNone(proc.poll())
+
     def test_request_inspection(self):
         image = {"messages": [{"role": "user", "content": [{"type": "image_url", "image_url": {"url": "data:x"}}]}]}
         self.assertTrue(router.has_image(image))

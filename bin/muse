@@ -19,7 +19,6 @@ start() {
   mkdir -p "$STATE/logs"
   nohup "$PY" -u "$ROOT/server/router.py" --port "$PORT" >"$STATE/logs/router.log" 2>&1 </dev/null &
   local pid=$!; echo "$pid" >"$PIDFILE"
-  nohup caffeinate -i -s -w "$pid" >/dev/null 2>&1 </dev/null &   # no idle sleep while the server runs
   say "Muse를 켜는 중입니다 (보통 15초, 처음에는 더 걸립니다)"
   for _ in $(seq 1 1300); do
     if [ -n "$(health)" ]; then ok "준비됐습니다: $URL"; return; fi
@@ -48,10 +47,46 @@ status() {
   memory_pressure | tail -1 | sed 's/System-wide memory free percentage/여유 메모리/'
 }
 
+AGENT="$HOME/Library/LaunchAgents/local.muse.server.plist"; GPU_JOB="/Library/LaunchDaemons/local.muse.gpu-limit.plist"
+
+# At boot (root): raise the GPU memory ceiling. At login (user): muse start.
+autostart_on() {
+  case "$ROOT/" in "$HOME/Desktop/"*|"$HOME/Documents/"*|"$HOME/Downloads/"*)
+    die "macOS는 데스크탑, 문서, 다운로드 폴더의 프로그램을 자동으로 켜지 못하게 막습니다. 폴더를 옮기고 install.sh를 다시 실행하세요.";; esac
+  [ -x "$PY" ] || die "설치가 끝나지 않았습니다. 먼저 $ROOT/install.sh 를 실행하세요."
+  local uid tmp; uid=$(id -u); tmp=$(mktemp -d)
+  "$PY" "$ROOT/tools/launch_jobs.py" "$tmp" "$ROOT/bin/muse" "$STATE/logs/autostart.log" "$WIRED_LIMIT_MB"
+  if [ "$(ram_gb)" -lt 32 ]; then
+    say "부팅할 때 GPU 메모리 한도를 올리는 작업을 등록합니다. Mac 암호가 필요합니다."
+    sudo launchctl bootout system/local.muse.gpu-limit 2>/dev/null || true
+    sudo install -o root -g wheel -m 644 "$tmp/gpu-limit.plist" "$GPU_JOB"
+    sudo launchctl bootstrap system "$GPU_JOB"; ok "$GPU_JOB"
+  fi
+  mkdir -p "$(dirname "$AGENT")" "$STATE/logs"; cp "$tmp/server.plist" "$AGENT"
+  launchctl bootout "gui/$uid/local.muse.server" 2>/dev/null || true
+  launchctl bootstrap "gui/$uid" "$AGENT"; ok "$AGENT"
+  ok "이제 로그인하면 Muse가 자동으로 켜집니다. 해제: muse autostart off"
+}
+
+autostart_off() {
+  if [ -f "$AGENT" ]; then launchctl bootout "gui/$(id -u)/local.muse.server" 2>/dev/null || true; rm -f "$AGENT"; fi
+  if [ -f "$GPU_JOB" ]; then
+    say "부팅 작업을 지웁니다. Mac 암호가 필요합니다."
+    sudo launchctl bootout system/local.muse.gpu-limit 2>/dev/null || true; sudo rm -f "$GPU_JOB"
+  fi
+  ok "자동 시작을 껐습니다."
+}
+
+autostart_status() {
+  if [ -f "$AGENT" ]; then echo "로그인할 때 서버 시작: 켜짐"; else echo "로그인할 때 서버 시작: 꺼짐"; fi
+  if [ -f "$GPU_JOB" ]; then echo "부팅할 때 GPU 한도 설정: 켜짐"; else echo "부팅할 때 GPU 한도 설정: 꺼짐"; fi
+}
+
 uninstall() {
   echo "다음을 지웁니다: $ROOT 안의 모델(약 20GB), 대화 캐시, 실행 환경, muse 명령, Pi와 opencode의 muse-local 설정"
   read -r -p "계속할까요? [y/N] " a; [ "$a" = y ] || [ "$a" = Y ] || { echo "취소했습니다."; return; }
   stop
+  if [ -f "$AGENT" ] || [ -f "$GPU_JOB" ]; then autostart_off; fi
   [ -x "$PY" ] && "$PY" "$ROOT/tools/configure_pi.py" --remove
   [ -x "$PY" ] && command -v opencode >/dev/null && { "$PY" "$ROOT/tools/configure_opencode.py" --remove || true; }
   local link; link="$(command -v muse || true)"
@@ -72,6 +107,7 @@ case "${1:-help}" in
   bench) start; "$PY" "$ROOT/tools/bench_http.py" --port "$PORT" --label "$(sysctl -n machdep.cpu.brand_string)" "${@:2}";;
   logs) tail -n 40 -F "$STATE"/logs/*.log;;
   doctor) check_system; status; splash --version 2>/dev/null | head -1; sysctl iogpu.wired_limit_mb;;
+  autostart) case "${2:-status}" in on) autostart_on;; off) autostart_off;; status) autostart_status;; *) die "사용법: muse autostart on|off|status";; esac;;
   uninstall) uninstall;;
   *) cat <<HELP
 사용법: muse <명령>
@@ -80,6 +116,7 @@ case "${1:-help}" in
   restart    다시 켜기
   status     상태와 현재 엔진
   chat       브라우저에서 대화하기
+  autostart  로그인하면 자동으로 켜기: on | off | status
   test       텍스트와 이미지가 되는지 확인
   bench      이 맥에서의 속도 측정
   logs       기록 보기 (Ctrl+C로 종료)

@@ -53,6 +53,9 @@ def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 
+AWAKE_S = 600  # the Mac may sleep this long after the last request: agents run tools between two requests
+
+
 class Pool:
     def __init__(self, back_s):
         self.cv = threading.Condition()
@@ -63,6 +66,18 @@ class Pool:
         self.last_image = 0.0
         self.fallback_until = 0.0
         self.back_s = back_s
+        self.last_request = 0.0
+        self.awake = None
+
+    def _keep_awake(self):  # called with the lock held
+        """No idle sleep while requests run and shortly after, instead of for as long as the server is up."""
+        want = self.active > 0 or time.time() - self.last_request < AWAKE_S
+        if want and (self.awake is None or self.awake.poll() is not None):
+            self.awake = subprocess.Popen(["/usr/bin/caffeinate", "-i", "-w", str(os.getpid())])
+        elif not want and self.awake is not None:
+            self.awake.terminate()
+            self.awake.wait()
+            self.awake = None
 
     def _stop(self):
         if self.proc and self.proc.poll() is None:
@@ -153,6 +168,7 @@ class Pool:
                 if err:
                     raise err
             self.active += 1
+            self._keep_awake()
             if need_image:
                 self.last_image = time.time()
             return ENGINES[self.kind]
@@ -160,6 +176,7 @@ class Pool:
     def release(self):
         with self.cv:
             self.active -= 1
+            self.last_request = time.time()
             if self.kind != "text":
                 self.last_image = max(self.last_image, time.time() - self.back_s / 2)
             self.cv.notify_all()
@@ -168,6 +185,7 @@ class Pool:
         while True:
             time.sleep(5)
             with self.cv:
+                self._keep_awake()
                 due = (self.kind in ("image", "image_long") and not self.active and not self.switching
                        and time.time() - self.last_image > self.back_s)
                 if not due:

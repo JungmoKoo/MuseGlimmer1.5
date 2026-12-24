@@ -131,11 +131,14 @@ pi
 | 이미지 질문 | 웹 채팅에 첨부 또는 `pi @사진.png "설명해줘"` |
 | 더 빠른 답 | `pi --thinking low`, opencode v2는 `opencode run --model muse-local/muse-glimmer-1.5-30b#low "질문"` |
 | 켜기 / 끄기 | `muse start` / `muse stop` |
+| 재부팅해도 자동으로 켜기 | `muse autostart on` (해제는 `off`) |
 | 상태 확인 | `muse status` |
 | 속도 측정 | `muse bench` |
 
 - **계속 켜두고 사용 가능:** 쉬는 동안 메모리 자동 반환, 시간 변경은 `muse stop` 후 `MUSE_IDLE=30m muse start` (`off`는 항상 적재)
-- **재부팅 후:** `muse start` 실행 필요, 메모리 32GB 미만은 암호 재입력
+- **자동 시작:** `muse autostart on`을 한 번 실행하면 부팅 때 GPU 메모리 한도를 올리고, 로그인 때 서버를 켬 (암호는 이때 한 번만 입력)
+- **자동 시작을 쓰지 않으면:** 재부팅 후 `muse start` 실행 필요, 메모리 32GB 미만은 암호 재입력
+- **잠자기:** 요청 처리 중과 마지막 요청 후 10분 동안만 맥이 잠들지 않게 유지
 - **Pi 주의:** 명령 실행 전에 승인을 묻지 않음, 중요한 폴더에서는 사용 주의
 
 ### API
@@ -173,7 +176,7 @@ pi
 
 - **대화 캐시:** 대화 내용이 `state/splash-cache`, `state/omlx-cache`에 저장됨 (각각 최대 16GB)
 - **캐시 삭제:** `muse stop` 후 두 폴더 삭제
-- **전체 삭제:** `muse uninstall` (모델, 캐시, 실행 환경, Pi와 opencode 설정 제거)
+- **전체 삭제:** `muse uninstall` (모델, 캐시, 실행 환경, 자동 시작, Pi와 opencode 설정 제거)
 
 ## Project Structure
 
